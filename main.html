@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abdul Rehman — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Exo+2:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --void: #00000f;
+      --deep: #060616;
+      --nebula: #0d0d2b;
+      --star: #e8e8ff;
+      --glow: #4fc3f7;
+      --pulse: #7c4dff;
+      --accent: #00e5ff;
+      --gold: #ffd54f;
+      --hot: #ff4081;
+      --text: #c8d0f5;
+      --muted: #5a6490;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--void);
+      color: var(--text);
+      font-family: 'Exo 2', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ─── CUSTOM CURSOR ─── */
+    #cursor {
+      position: fixed;
+      width: 12px; height: 12px;
+      background: var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%,-50%);
+      transition: transform 0.1s, opacity 0.2s;
+      box-shadow: 0 0 12px var(--accent), 0 0 30px var(--accent);
+      mix-blend-mode: screen;
+    }
+    #cursor-ring {
+      position: fixed;
+      width: 36px; height: 36px;
+      border: 1px solid rgba(79, 195, 247, 0.5);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%,-50%);
+      transition: transform 0.15s ease, width 0.3s, height 0.3s, border-color 0.3s;
+    }
+
+    /* ─── STARFIELD ─── */
+    #starfield {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .star-layer {
+      position: absolute;
+      inset: 0;
+      animation: drift linear infinite;
+    }
+    @keyframes drift {
+      from { transform: translateY(0); }
+      to   { transform: translateY(-100vh); }
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 3rem;
+      background: linear-gradient(to bottom, rgba(0,0,15,0.95) 0%, transparent 100%);
+      backdrop-filter: blur(6px);
+    }
+    .nav-logo {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 1.1rem;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      text-decoration: none;
+      text-shadow: 0 0 18px var(--accent);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 0.3s, text-shadow 0.3s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0; right: 0;
+      height: 1px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+    .nav-links a:hover { color: var(--accent); text-shadow: 0 0 12px var(--accent); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    /* ─── SECTIONS ─── */
+    section {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 7rem 6rem 5rem;
+    }
+
+    /* ─── HERO ─── */
+    #home {
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 10rem;
+    }
+    .hero-label {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.4em;
+      color: var(--glow);
+      margin-bottom: 1.2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+    .hero-name {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: clamp(4rem, 11vw, 9.5rem);
+      line-height: 0.98;
+      background: linear-gradient(135deg, #ffffff 0%, #a8d8f0 35%, var(--glow) 65%, var(--pulse) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.4s forwards;
+      filter: drop-shadow(0 0 40px rgba(79,195,247,0.25));
+      letter-spacing: -0.01em;
+    }
+    .hero-tagline {
+      font-size: 1.1rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--muted);
+      margin-top: 1.2rem;
+      max-width: 520px;
+      letter-spacing: 0.04em;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.6s forwards;
+    }
+    .hero-tagline span { color: var(--accent); font-style: normal; }
+    .hero-cta {
+      margin-top: 2.8rem;
+      display: flex;
+      gap: 1.2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.8s forwards;
+    }
+    .btn {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      padding: 0.85rem 2rem;
+      border: none;
+      border-radius: 2px;
+      cursor: none;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--void);
+      box-shadow: 0 0 24px rgba(0,229,255,0.4);
+    }
+    .btn-primary:hover { box-shadow: 0 0 40px rgba(0,229,255,0.7); transform: translateY(-2px); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid rgba(0,229,255,0.4);
+    }
+    .btn-ghost:hover { border-color: var(--accent); background: rgba(0,229,255,0.07); transform: translateY(-2px); }
+
+    /* Hero name glow line */
+    .hero-name-wrap {
+      position: relative;
+    }
+    .hero-name-wrap::after {
+      content: '';
+      position: absolute;
+      bottom: -10px; left: 0;
+      width: 120px; height: 2px;
+      background: linear-gradient(to right, var(--accent), transparent);
+      animation: fadeUp 0.8s 0.6s both;
+    }
+
+    /* ─── ABOUT ─── */
+    #about { gap: 5rem; align-items: center; }
+    .about-visual {
+      position: relative;
+      flex-shrink: 0;
+    }
+    .orbit-container {
+      width: 260px; height: 260px;
+      position: relative;
+    }
+    .orbit-center {
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 40%, #1e1e5a, #06060f);
+      border: 2px solid rgba(0,229,255,0.3);
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.55rem;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      box-shadow: 0 0 30px rgba(0,229,255,0.2);
+    }
+    .orbit-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(79,195,247,0.2);
+      top: 50%; left: 50%;
+      animation: spinOrbit linear infinite;
+    }
+    .orbit-ring:nth-child(2) { width: 170px; height: 170px; margin: -85px 0 0 -85px; animation-duration: 8s; }
+    .orbit-ring:nth-child(3) { width: 230px; height: 230px; margin: -115px 0 0 -115px; animation-duration: 14s; animation-direction: reverse; }
+    .orbit-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      position: absolute;
+      top: -4px; left: 50%; margin-left: -4px;
+    }
+    .orbit-ring:nth-child(2) .orbit-dot { background: var(--glow); box-shadow: 0 0 10px var(--glow); }
+    .orbit-ring:nth-child(3) .orbit-dot { background: var(--pulse); box-shadow: 0 0 10px var(--pulse); }
+    @keyframes spinOrbit {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    .about-text { max-width: 600px; }
+    .section-label {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.4em;
+      color: var(--glow);
+      margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      color: var(--star);
+      line-height: 1.15;
+      margin-bottom: 1.4rem;
+    }
+    .about-text p {
+      line-height: 1.85;
+      font-size: 1rem;
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+    .about-text p em { color: var(--accent); font-style: normal; }
+    .stats-row {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 2rem;
+    }
+    .stat {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .stat-num {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--accent);
+      text-shadow: 0 0 20px rgba(0,229,255,0.5);
+    }
+    .stat-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    /* ─── INTERESTS ─── */
+    #interests { flex-direction: column; align-items: flex-start; }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 1.5rem;
+      width: 100%;
+      margin-top: 3rem;
+    }
+    .card {
+      background: linear-gradient(135deg, rgba(13,13,43,0.8), rgba(6,6,22,0.9));
+      border: 1px solid rgba(79,195,247,0.12);
+      border-radius: 4px;
+      padding: 2rem 1.8rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--card-accent, var(--accent));
+      opacity: 0.6;
+      transition: opacity 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 30px rgba(0,229,255,0.06);
+      border-color: rgba(79,195,247,0.3);
+    }
+    .card:hover::before { opacity: 1; }
+    .card-icon {
+      font-size: 2.2rem;
+      margin-bottom: 1.2rem;
+      display: block;
+    }
+    .card-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: var(--star);
+      margin-bottom: 0.7rem;
+    }
+    .card-desc {
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    /* ─── ACADEMICS ─── */
+    #academics { flex-direction: column; align-items: flex-start; }
+    .timeline {
+      width: 100%;
+      margin-top: 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .tl-item {
+      display: flex;
+      gap: 2.5rem;
+      padding-bottom: 3rem;
+      position: relative;
+    }
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: 22px; top: 44px; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, rgba(0,229,255,0.4), transparent);
+    }
+    .tl-item:last-child::before { display: none; }
+    .tl-dot {
+      width: 46px; height: 46px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: rgba(0,229,255,0.08);
+      border: 1px solid rgba(0,229,255,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      position: relative;
+      z-index: 1;
+    }
+    .tl-content {
+      flex: 1;
+      background: linear-gradient(135deg, rgba(13,13,43,0.5), rgba(6,6,22,0.6));
+      border: 1px solid rgba(79,195,247,0.1);
+      border-radius: 4px;
+      padding: 1.5rem 2rem;
+    }
+    .tl-year {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      color: var(--glow);
+      margin-bottom: 0.5rem;
+    }
+    .tl-title {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--star);
+      margin-bottom: 0.4rem;
+    }
+    .tl-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.8rem;
+    }
+    .tl-desc {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: var(--text);
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      background: rgba(255,213,79,0.1);
+      border: 1px solid rgba(255,213,79,0.3);
+      border-radius: 2px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      margin-top: 0.6rem;
+    }
+
+    /* ─── DREAM ─── */
+    #dream {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .dream-visual {
+      position: relative;
+      width: 280px; height: 280px;
+      margin: 3rem 0;
+    }
+    .dream-core {
+      position: absolute;
+      inset: 30px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 35%, #1c1060, #040415);
+      border: 1px solid rgba(124,77,255,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 0.4rem;
+      animation: pulseGlow 3s ease-in-out infinite;
+    }
+    @keyframes pulseGlow {
+      0%,100% { box-shadow: 0 0 30px rgba(124,77,255,0.3); }
+      50% { box-shadow: 0 0 60px rgba(124,77,255,0.6), 0 0 100px rgba(124,77,255,0.2); }
+    }
+    .dream-emoji { font-size: 2.5rem; }
+    .dream-label {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.55rem;
+      letter-spacing: 0.25em;
+      color: var(--pulse);
+    }
+    .dream-orbit {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1px dashed rgba(79,195,247,0.2);
+      animation: spin 12s linear infinite;
+    }
+    .dream-orbit-dot {
+      width: 12px; height: 12px;
+      background: var(--gold);
+      border-radius: 50%;
+      position: absolute;
+      top: -6px; left: 50%; margin-left: -6px;
+      box-shadow: 0 0 12px var(--gold);
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    .dream-text {
+      max-width: 600px;
+    }
+    .dream-text p {
+      font-size: 1rem;
+      line-height: 1.9;
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+    .ivy-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      justify-content: center;
+      margin-top: 1.5rem;
+    }
+    .ivy-tag {
+      padding: 0.4rem 1rem;
+      background: rgba(124,77,255,0.1);
+      border: 1px solid rgba(124,77,255,0.3);
+      border-radius: 2px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      color: var(--pulse);
+      transition: all 0.3s;
+    }
+    .ivy-tag:hover { background: rgba(124,77,255,0.2); border-color: var(--pulse); }
+
+    /* ─── CONTACT ─── */
+    #contact {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .contact-box {
+      margin-top: 3rem;
+      background: linear-gradient(135deg, rgba(13,13,43,0.7), rgba(6,6,22,0.8));
+      border: 1px solid rgba(0,229,255,0.15);
+      border-radius: 4px;
+      padding: 3.5rem;
+      max-width: 600px;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-box::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 20%; right: 20%;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--accent), transparent);
+    }
+    .contact-box p {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--text);
+      margin-bottom: 2rem;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      padding: 0.85rem 1.5rem;
+      border: 1px solid rgba(79,195,247,0.15);
+      border-radius: 2px;
+      margin-bottom: 0.8rem;
+      font-size: 0.9rem;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .contact-item:hover { border-color: rgba(0,229,255,0.4); background: rgba(0,229,255,0.04); }
+    .contact-item-label {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      min-width: 80px;
+      text-align: left;
+    }
+    .contact-item-value { color: var(--text); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 2.5rem;
+      border-top: 1px solid rgba(79,195,247,0.08);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      color: var(--muted);
+    }
+    footer span { color: var(--accent); }
+
+    /* ─── NEBULA BACKGROUNDS ─── */
+    .nebula-bg {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s, transform 0.7s;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── SHOOTING STAR ─── */
+    .shooting-star {
+      position: fixed;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--accent), transparent);
+      pointer-events: none;
+      z-index: 0;
+      animation: shoot 1.5s linear forwards;
+    }
+    @keyframes shoot {
+      from { transform: translateX(-100px); opacity: 1; }
+      to   { transform: translateX(110vw); opacity: 0; }
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      section { padding: 6rem 2rem 3rem; }
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.2rem; }
+      #about { flex-direction: column; gap: 3rem; }
+      .planet-1 { width: 220px; height: 220px; right: -30px; }
+      .ring { width: 300px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- Starfield -->
+<canvas id="starfield"></canvas>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <a href="#home" class="nav-logo">A.R</a>
+  <ul class="nav-links">
+    <li><a href="#home">HOME</a></li>
+    <li><a href="#about">ABOUT</a></li>
+    <li><a href="#interests">INTERESTS</a></li>
+    <li><a href="#academics">ACADEMICS</a></li>
+    <li><a href="#dream">DREAM</a></li>
+    <li><a href="#contact">CONTACT</a></li>
+  </ul>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="home">
+  <!-- Nebula blobs -->
+  <div class="nebula-bg" style="width:500px;height:500px;background:radial-gradient(circle,rgba(124,77,255,0.08),transparent);top:20%;left:-100px;"></div>
+  <div class="nebula-bg" style="width:600px;height:600px;background:radial-gradient(circle,rgba(79,195,247,0.05),transparent);bottom:0;right:200px;"></div>
+
+  <div>
+    <p class="hero-label">TRANSMISSION FROM LAHORE, PAKISTAN</p>
+    <div class="hero-name-wrap">
+      <h1 class="hero-name">Abdul<br>Rehman</h1>
+    </div>
+    <p class="hero-tagline">
+      Student · Athlete · Math Enthusiast<br>
+      <span>Dreaming of the Ivy League — one equation at a time.</span>
+    </p>
+    <div class="hero-cta">
+      <a href="#about" class="btn btn-primary">EXPLORE MY UNIVERSE</a>
+      <a href="#contact" class="btn btn-ghost">MAKE CONTACT</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about">
+  <div class="nebula-bg" style="width:400px;height:400px;background:radial-gradient(circle,rgba(0,229,255,0.06),transparent);top:20%;right:0;"></div>
+
+  <div class="about-visual reveal">
+    <div class="orbit-container">
+      <div class="orbit-ring">
+        <div class="orbit-dot"></div>
+      </div>
+      <div class="orbit-ring">
+        <div class="orbit-dot"></div>
+      </div>
+      <div class="orbit-center">LAHORE<br>ORIGIN</div>
+    </div>
+  </div>
+
+  <div class="about-text reveal" style="transition-delay:0.15s">
+    <p class="section-label">// WHO AM I</p>
+    <h2 class="section-title">Fueled by<br>Curiosity &amp; Drive</h2>
+    <p>
+      I'm Abdul Rehman, a 9th-grade student at <em>Pride Public High School</em> in Lahore, Pakistan. I'm currently ranked <em>3rd in my class</em> — not by luck, but by a genuine love for learning, especially when numbers are involved.
+    </p>
+    <p>
+      When I'm not hitting the books, I'm either tearing through Lahore's streets on my <em>motorbike</em>, crushing opponents on the <em>basketball court</em>, or lacing up for a long <em>run</em>. Motion is my meditation.
+    </p>
+    <div class="stats-row">
+      <div class="stat">
+        <span class="stat-num">3rd</span>
+        <span class="stat-label">Class Rank</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">9th</span>
+        <span class="stat-label">Grade</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">∞</span>
+        <span class="stat-label">Ambition</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ INTERESTS ═══ -->
+<section id="interests">
+  <div class="nebula-bg" style="width:350px;height:350px;background:radial-gradient(circle,rgba(255,64,129,0.06),transparent);bottom:10%;right:10%;"></div>
+
+  <div style="width:100%">
+    <p class="section-label reveal">// WHAT DRIVES ME</p>
+    <h2 class="section-title reveal" style="transition-delay:0.1s">My Constellation<br>of Interests</h2>
+
+    <div class="cards-grid">
+      <div class="card reveal" style="--card-accent:#ffd54f; transition-delay:0.1s">
+        <span class="card-icon">🏍️</span>
+        <h3 class="card-title">MOTORBIKE RIDING</h3>
+        <p class="card-desc">The freedom of two wheels and an open road. Riding teaches focus, balance, and the thrill of the present moment.</p>
+      </div>
+      <div class="card reveal" style="--card-accent:#4fc3f7; transition-delay:0.2s">
+        <span class="card-icon">🚴</span>
+        <h3 class="card-title">CYCLING</h3>
+        <p class="card-desc">Whether it's a morning ride or a long-distance cruise, the bike keeps the mind clear and the legs strong.</p>
+      </div>
+      <div class="card reveal" style="--card-accent:#69f0ae; transition-delay:0.3s">
+        <span class="card-icon">🏃</span>
+        <h3 class="card-title">RUNNING</h3>
+        <p class="card-desc">Every mile is a quiet negotiation between the mind and the body. Running builds the discipline that carries over to everything else.</p>
+      </div>
+      <div class="card reveal" style="--card-accent:#ff6e40; transition-delay:0.4s">
+        <span class="card-icon">🏀</span>
+        <h3 class="card-title">BASKETBALL</h3>
+        <p class="card-desc">Fast, strategic, and team-driven — the court is where I sharpen my competitive edge and learn to read the game.</p>
+      </div>
+      <div class="card reveal" style="--card-accent:#ea80fc; transition-delay:0.5s">
+        <span class="card-icon">➗</span>
+        <h3 class="card-title">MATHEMATICS</h3>
+        <p class="card-desc">Math isn't just a subject — it's the language of the universe. I love the elegance of a clean proof and the satisfaction of a solved problem.</p>
+      </div>
+      <div class="card reveal" style="--card-accent:#00e5ff; transition-delay:0.6s">
+        <span class="card-icon">🌌</span>
+        <h3 class="card-title">EXPLORING IDEAS</h3>
+        <p class="card-desc">From science to philosophy, I'm drawn to big questions. Every new idea is a star waiting to be discovered and mapped.</p>
+      </div>
+      <div class="card reveal" style="--card-accent:#ff80ab; transition-delay:0.7s">
+        <span class="card-icon">🎸</span>
+        <h3 class="card-title">UKULELE</h3>
+        <p class="card-desc">Four strings, endless expression. The ukulele is how I unwind — finding melody in the quiet moments between equations and adventure.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ACADEMICS ═══ -->
+<section id="academics">
+  <div class="nebula-bg" style="width:400px;height:400px;background:radial-gradient(circle,rgba(124,77,255,0.07),transparent);top:5%;left:-80px;"></div>
+
+  <div style="width:100%">
+    <p class="section-label reveal">// MY JOURNEY SO FAR</p>
+    <h2 class="section-title reveal" style="transition-delay:0.1s">Academic<br>Log</h2>
+
+    <div class="timeline">
+      <div class="tl-item reveal" style="transition-delay:0.15s">
+        <div class="tl-dot">🏫</div>
+        <div class="tl-content">
+          <p class="tl-year">CURRENT — 2024/25</p>
+          <h3 class="tl-title">Pride Public High School</h3>
+          <p class="tl-sub">9th Grade · Lahore, Pakistan</p>
+          <p class="tl-desc">
+            Ranked 3rd in my class, consistently pushing to excel in Mathematics, Science, and all core subjects. Known for curiosity, dedication, and a competitive spirit inside and outside the classroom.
+          </p>
+          <span class="badge">🏆 RANK 3 · 9TH GRADE</span>
+        </div>
+      </div>
+
+      <div class="tl-item reveal" style="transition-delay:0.3s">
+        <div class="tl-dot">📐</div>
+        <div class="tl-content">
+          <p class="tl-year">PASSION SUBJECT</p>
+          <h3 class="tl-title">Mathematics</h3>
+          <p class="tl-sub">Logic · Algebra · Geometry · Problem Solving</p>
+          <p class="tl-desc">
+            Mathematics is my strongest subject and my favorite tool for understanding the world. I approach every problem with patience and precision, and I'm always looking for deeper patterns beneath the surface.
+          </p>
+        </div>
+      </div>
+
+      <div class="tl-item reveal" style="transition-delay:0.45s">
+        <div class="tl-dot">🎯</div>
+        <div class="tl-content">
+          <p class="tl-year">NEXT MILESTONE</p>
+          <h3 class="tl-title">10th Grade & Matriculation</h3>
+          <p class="tl-sub">The Gateway to the Top</p>
+          <p class="tl-desc">
+            Working toward top marks in Matric, strengthening my academic profile, and building extracurriculars that will help me stand out on the global stage — one step closer to an Ivy League application.
+          </p>
+          <span class="badge">🚀 IN PROGRESS</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ DREAM ═══ -->
+<section id="dream">
+  <div class="nebula-bg" style="width:600px;height:600px;background:radial-gradient(circle,rgba(124,77,255,0.07),transparent);top:0;left:50%;transform:translateX(-50%);"></div>
+
+  <p class="section-label reveal">// THE DESTINATION</p>
+  <h2 class="section-title reveal" style="transition-delay:0.1s">Aiming for<br>the Ivy League</h2>
+
+  <div class="dream-visual reveal" style="transition-delay:0.2s">
+    <div class="dream-orbit">
+      <div class="dream-orbit-dot"></div>
+    </div>
+    <div class="dream-core">
+      <span class="dream-emoji">🎓</span>
+      <span class="dream-label">IVY LEAGUE</span>
+    </div>
+  </div>
+
+  <div class="dream-text reveal" style="transition-delay:0.3s">
+    <p>
+      My ultimate academic dream is to earn a place at one of the world's most prestigious Ivy League universities. I believe that with the right work ethic, academic excellence, and passion for learning, this goal is not just possible — it's inevitable.
+    </p>
+    <p>
+      I'm building my story one chapter at a time: top grades, athletic discipline, mathematical thinking, and a hunger for impact that goes beyond the classroom.
+    </p>
+    <div class="ivy-list">
+      <div class="ivy-tag">HARVARD</div>
+      <div class="ivy-tag">MIT</div>
+      <div class="ivy-tag">PRINCETON</div>
+      <div class="ivy-tag">YALE</div>
+      <div class="ivy-tag">COLUMBIA</div>
+      <div class="ivy-tag">STANFORD</div>
+      <div class="ivy-tag">UPenn</div>
+      <div class="ivy-tag">CORNELL</div>
+      <div class="ivy-tag" style="--pulse:#ffd54f;border-color:rgba(255,213,79,0.4);color:var(--gold);background:rgba(255,213,79,0.08);">🧮 IMO — INT'L MATH OLYMPIAD</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact">
+  <div class="nebula-bg" style="width:400px;height:400px;background:radial-gradient(circle,rgba(0,229,255,0.06),transparent);bottom:0;right:10%;"></div>
+
+  <p class="section-label reveal">// OPEN CHANNEL</p>
+  <h2 class="section-title reveal" style="transition-delay:0.1s">Make Contact</h2>
+
+  <div class="contact-box reveal" style="transition-delay:0.2s">
+    <p>
+      Whether you're a fellow student, a mentor, or someone who shares a love for math and ambition — I'd love to connect. The universe is big, but great minds find each other.
+    </p>
+    <div class="contact-item">
+      <span class="contact-item-label">📍 LOCATION</span>
+      <span class="contact-item-value">Lahore, Punjab, Pakistan</span>
+    </div>
+    <div class="contact-item">
+      <span class="contact-item-label">✉️ EMAIL</span>
+      <span class="contact-item-value"><a href="mailto:muhammad.abdulrehman1027@gmail.com" style="color:var(--accent);text-decoration:none;">muhammad.abdulrehman1027@gmail.com</a></span>
+    </div>
+    <div class="contact-item">
+      <span class="contact-item-label">🏫 SCHOOL</span>
+      <span class="contact-item-value">Pride Public High School</span>
+    </div>
+    <div class="contact-item">
+      <span class="contact-item-label">🎓 GRADE</span>
+      <span class="contact-item-value">9th Class · Rank 3</span>
+    </div>
+    <div class="contact-item">
+      <span class="contact-item-label">🌠 DREAM</span>
+      <span class="contact-item-value">Ivy League University</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <span>Abdul Rehman</span> — Lahore, Pakistan &nbsp;·&nbsp; Crafted with ambition &amp; a little bit of stardust
+</footer>
+
+<script>
+  // ─── Cursor ───
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  function animateCursor() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    cursor.style.left = mx + 'px';
+    cursor.style.top  = my + 'px';
+    ring.style.left   = rx + 'px';
+    ring.style.top    = ry + 'px';
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+  document.querySelectorAll('a, button, .card, .ivy-tag').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      ring.style.width  = '60px';
+      ring.style.height = '60px';
+      ring.style.borderColor = 'rgba(0,229,255,0.8)';
+      cursor.style.transform = 'translate(-50%,-50%) scale(1.5)';
+    });
+    el.addEventListener('mouseleave', () => {
+      ring.style.width  = '36px';
+      ring.style.height = '36px';
+      ring.style.borderColor = 'rgba(79,195,247,0.5)';
+      cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+    });
+  });
+
+  // ─── Starfield Canvas ───
+  const canvas = document.getElementById('starfield');
+  const ctx = canvas.getContext('2d');
+  let W, H, stars = [];
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function createStars(n) {
+    stars = [];
+    for (let i = 0; i < n; i++) {
+      stars.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: Math.random() * 1.4 + 0.2,
+        o: Math.random(),
+        s: Math.random() * 0.2 + 0.05,
+        t: Math.random() * Math.PI * 2
+      });
+    }
+  }
+  createStars(260);
+
+  function drawStars() {
+    ctx.clearRect(0, 0, W, H);
+    stars.forEach(s => {
+      s.t += 0.012;
+      const pulse = s.o * (0.7 + 0.3 * Math.sin(s.t));
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(210,220,255,${pulse})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(drawStars);
+  }
+  drawStars();
+
+  // ─── Shooting Stars ───
+  function shootStar() {
+    const star = document.createElement('div');
+    star.className = 'shooting-star';
+    star.style.cssText = `
+      width: ${60 + Math.random() * 140}px;
+      top: ${Math.random() * 70}%;
+      left: 0;
+      transform: rotate(${-5 + Math.random() * 10}deg);
+    `;
+    document.body.appendChild(star);
+    setTimeout(() => star.remove(), 1600);
+  }
+  setInterval(shootStar, 4500);
+
+  // ─── Scroll Reveal ───
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => obs.observe(el));
+
+  // ─── Active nav link on scroll ───
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
+    });
+  });
+</script>
+</body>
+</html>
